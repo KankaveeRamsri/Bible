@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BibleStudy — Understand the Word</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">BibleStudy</span>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-tab="reader">Read</button>
+        <button class="nav-btn" data-tab="search">Search</button>
+        <button class="nav-btn" data-tab="timeline">Timeline</button>
+        <button class="nav-btn" data-tab="maps">Maps</button>
+      </nav>
+      <div class="header-right">
+        <span class="version-badge" id="version-badge">KJV (English)</span>
+        <button class="lang-toggle" id="lang-toggle" title="Switch to Thai">ไทย</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- ── Reader Tab ──────────────────────────────────────────────────── -->
+    <div class="tab-content active" id="tab-reader">
+      <div class="reader-layout">
+
+        <!-- Book Sidebar -->
+        <aside class="book-sidebar">
+          <div class="sidebar-header">
+            <div class="testament-tabs">
+              <button class="testament-btn active" data-testament="OT">Old Testament</button>
+              <button class="testament-btn" data-testament="NT">New Testament</button>
+            </div>
+          </div>
+          <div class="book-list" id="book-list"></div>
+        </aside>
+
+        <!-- Chapter Content -->
+        <div class="chapter-content">
+          <div class="chapter-nav">
+            <div class="location-breadcrumb" id="location-breadcrumb">Select a book to begin reading</div>
+            <div class="chapter-controls" id="chapter-controls" style="display:none">
+              <button class="nav-arrow" id="prev-chapter" title="Previous chapter">&#8592;</button>
+              <select class="chapter-select" id="chapter-select"></select>
+              <button class="nav-arrow" id="next-chapter" title="Next chapter">&#8594;</button>
+            </div>
+          </div>
+          <div class="verse-container" id="verse-container">
+            <div class="welcome-screen">
+              <div class="welcome-icon">✦</div>
+              <h2>Welcome to BibleStudy</h2>
+              <p>Select a book from the sidebar to start reading. Click any verse to see commentary and context. Verses with a gold left border have detailed study notes.</p>
+              <div class="quick-links">
+                <h3>Popular Passages</h3>
+                <button class="quick-link" data-book="John" data-chapter="3">John 3 &mdash; Nicodemus &amp; "For God so loved the world"</button>
+                <button class="quick-link" data-book="Psalms" data-chapter="23">Psalm 23 &mdash; The Lord is My Shepherd</button>
+                <button class="quick-link" data-book="Genesis" data-chapter="1">Genesis 1 &mdash; In the Beginning</button>
+                <button class="quick-link" data-book="Romans" data-chapter="8">Romans 8 &mdash; No Condemnation</button>
+                <button class="quick-link" data-book="Matthew" data-chapter="5">Matthew 5 &mdash; The Sermon on the Mount</button>
+                <button class="quick-link" data-book="Isaiah" data-chapter="53">Isaiah 53 &mdash; The Suffering Servant</button>
+                <button class="quick-link" data-book="1 Corinthians" data-chapter="13">1 Corinthians 13 &mdash; The Love Chapter</button>
+                <button class="quick-link" data-book="Revelation" data-chapter="21">Revelation 21 &mdash; The New Creation</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commentary Panel -->
+        <aside class="commentary-panel" id="commentary-panel">
+          <div class="commentary-header">
+            <h3>Verse Commentary</h3>
+          </div>
+          <div class="commentary-content" id="commentary-content">
+            <p class="commentary-hint">Click on any verse to see commentary, historical context, and cross-references. Verses with a gold left border have detailed study notes.</p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- ── Search Tab ───────────────────────────────────────────────────── -->
+    <div class="tab-content" id="tab-search">
+      <div class="search-layout">
+        <div class="search-header">
+          <h2>Search the Bible</h2>
+          <div class="search-bar">
+            <input type="text" id="search-input"
+              placeholder='Try "John 3:16", "Romans 8", or a theme like "love"…' />
+            <button id="search-btn">Search</button>
+          </div>
+          <div class="search-suggestions">
+            <span class="themes-label">Themes:&nbsp;</span>
+            <button class="suggestion-chip" data-query="love">love</button>
+            <button class="suggestion-chip" data-query="faith">faith</button>
+            <button class="suggestion-chip" data-query="hope">hope</button>
+            <button class="suggestion-chip" data-query="grace">grace</button>
+            <button class="suggestion-chip" data-query="peace">peace</button>
+            <button class="suggestion-chip" data-query="prayer">prayer</button>
+            <button class="suggestion-chip" data-query="wisdom">wisdom</button>
+            <button class="suggestion-chip" data-query="strength">strength</button>
+            <button class="suggestion-chip" data-query="forgiveness">forgiveness</button>
+            <button class="suggestion-chip" data-query="salvation">salvation</button>
+          </div>
+        </div>
+        <div class="search-results" id="search-results">
+          <div class="search-placeholder">Enter a verse reference (e.g. John 3:16) or a theme (e.g. love) above.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Timeline Tab ─────────────────────────────────────────────────── -->
+    <div class="tab-content" id="tab-timeline">
+      <div class="timeline-layout">
+        <h2 class="section-title">Biblical Timeline</h2>
+        <p class="section-desc">Major events from Creation to the early Church — click any reference to open it in the Reader.</p>
+        <div class="timeline-container" id="timeline-container"></div>
+      </div>
+    </div>
+
+    <!-- ── Maps Tab ─────────────────────────────────────────────────────── -->
+    <div class="tab-content" id="tab-maps">
+      <div class="maps-layout">
+        <h2 class="section-title">Biblical Maps</h2>
+        <p class="section-desc">Click a location on the map to see its biblical significance and key events.</p>
+        <div class="maps-container">
+          <div class="map-panel">
+            <div class="map-svg-container"></div>
+          </div>
+          <div class="location-detail" id="location-detail">
+            <div class="location-placeholder">
+              <p>&#128205; Click on any location on the map to explore its biblical history.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
